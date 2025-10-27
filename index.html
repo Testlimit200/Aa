@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Loopify v3.2 — Stable Preview Fix (720p)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg">
+  <main class="container">
+    <h1>Loopify v3.2 — Stable Preview Fix (720p)</h1>
+    <p class="muted">Perbaikan preview: autoplay-safe, canvas auto-resize, notifikasi lengkap, fallback kalau preview tidak didukung.</p>
+
+    <div class="card">
+      <input id="fileInput" type="file" accept="video/*,audio/*" />
+      <div class="controls">
+        <label>Preset menit
+          <select id="presetSelect"><option value="1">1</option><option value="3">3</option><option value="5" selected>5</option><option value="10">10</option></select>
+        </label>
+        <label>Manual detik <input id="manualSec" type="number" min="0" value="0" /></label>
+        <label>Crossfade (detik) <input id="crossfade" type="number" min="0" value="2" /></label>
+        <label>Format
+          <select id="formatSelect"><option value="mp4" selected>MP4</option><option value="webm">WebM</option><option value="mp3">MP3 (audio)</option><option value="audio">Audio WebM</option></select>
+        </label>
+      </div>
+
+      <div class="buttons">
+        <button id="previewBtn" class="btn">Mulai Pratinjau</button>
+        <button id="renderBtn" class="btn accent">Render Loop</button>
+        <label class="toggle"><input id="fastToggle" type="checkbox" checked> Mode Cepat (default)</label>
+      </div>
+
+      <div id="status" class="status">Ready</div>
+      <div id="notify" class="notify hidden"></div>
+
+      <div class="previewBox" role="region" aria-label="Area pratinjau">
+        <canvas id="previewCanvas" aria-hidden="false"></canvas>
+        <div id="previewHint" class="hint">Tap <strong>Mulai Pratinjau</strong> untuk memulai (gesture diperlukan)</div>
+      </div>
+
+      <div id="downloadArea"></div>
+    </div>
+
+    <footer class="muted small">Jika pratinjau tidak berfungsi di perangkat ini, gunakan tombol <em>Render Loop</em> untuk menghasilkan output tanpa pratinjau.</footer>
+  </main>
+
+  <!-- Spinner overlay -->
+  <div id="spinnerOverlay" class="spinner-overlay hidden">
+    <div class="spinner-box">
+      <div class="spinner" role="status" aria-hidden="true"></div>
+      <div id="spinnerText">Memproses...</div>
+      <div id="spinnerPct" class="pct">0%</div>
+      <div id="spinnerETA" class="eta small muted">Estimasi: —</div>
+      <button id="cancelBtn" class="btn small">Batal</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
